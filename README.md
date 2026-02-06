@@ -1,16 +1,53 @@
-# React + Vite
+# 🔗 React useRef Hook — DOM Access Without Re-Rendering
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+This project demonstrates the **React `useRef` hook** and how it differs from `useState`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The main goal is to show how React can **remember values and interact with DOM elements**
+**without triggering component re-renders**.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What is `useRef`?
 
-## Expanding the ESLint configuration
+`useRef` is a React Hook that returns a **mutable reference object** with a single property:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+Updating `ref.current`:
+- ❌ Does NOT trigger a component re-render
+- ✅ Persists between renders
+
+This makes `useRef` ideal for **DOM access and mutable values**.
+
+---
+
+## useRef vs useState
+
+| Feature | useState | useRef |
+|-------|---------|--------|
+| Triggers re-render | ✅ Yes | ❌ No |
+| Updates UI | ✅ Yes | ❌ No |
+| Access DOM elements | ❌ No | ✅ Yes |
+| Stores mutable values | ❌ No | ✅ Yes |
+
+---
+
+## What This Project Demonstrates
+
+- Focusing input elements programmatically
+- Changing DOM styles directly
+- Preventing unnecessary re-renders
+- Managing multiple input references
+- Observing render behavior with `useEffect`
+
+---
+
+## Key Concepts Shown
+
+### 1️⃣ Accessing DOM Elements
+
+Each input field uses a ref:
+
+```js
+const inputRef = useRef(null);
